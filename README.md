@@ -3,7 +3,7 @@
 A responsive SaaS-style dashboard built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. It has secure login, a student table, a course chart and an AI study assistant powered by Google Gemini.
 
 ## Live demo
-Add the Vercel link here after deployment.
+https://ai-saas-dashboard-public.vercel.app/
 
 ## Features
 - Login with a signed session cookie, and protected pages
