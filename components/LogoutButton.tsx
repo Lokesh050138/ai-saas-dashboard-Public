@@ -14,7 +14,11 @@ export default function LogoutButton() {
   }
 
   return (
-    <Button variant="outline" onClick={handleLogout}>
+    <Button
+      variant="ghost"
+      onClick={handleLogout}
+      className="bg-card px-6 font-bold shadow-sm"
+    >
       Logout
     </Button>
   );
