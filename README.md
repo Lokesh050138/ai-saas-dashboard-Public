@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Student Portal Dashboard
 
-## Getting Started
+A responsive SaaS-style dashboard built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. It has secure login, a student table, a course chart and an AI study assistant powered by Google Gemini.
 
-First, run the development server:
+## Live demo
+Add the Vercel link here after deployment.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+- Login with a signed session cookie, and protected pages
+- Stat cards, a bar chart and a student table
+- Search, status filter, name sorting and pagination
+- AI study assistant with streaming replies, loading state, error message and retry
+- The chat API checks the login on the server
+- Unit, component and end-to-end tests
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack
+Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Google Gemini API, Vitest, React Testing Library, Playwright.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
+1. Clone the repository and run `npm install`.
+2. Create a file named `.env.local` with these four values:
+   - `GEMINI_API_KEY` : your Gemini API key
+   - `ADMIN_EMAIL` : the demo login email
+   - `ADMIN_PASSWORD` : the demo login password
+   - `AUTH_SECRET` : any long random text
+3. Run `npm run dev` and open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
+- `npm run dev` starts the app
+- `npm run build` makes a production build
+- `npm test` runs Vitest tests
+- `npx playwright test` runs end-to-end tests
 
-## Learn More
+## Architecture
+- `app/` has the pages and the API routes: chat, login and logout
+- `components/` has the dashboard parts and the `ui/` folder from shadcn
+- `proxy.ts` blocks pages for anyone who is not logged in
+- `tests/` has unit and component tests, `e2e/` has Playwright tests
 
-To learn more about Next.js, take a look at the following resources:
+## Security
+Secrets live only in `.env.local`, which is ignored by Git. The session cookie is HttpOnly and signed, and the AI key never reaches the browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limitations
+Student data is sample data, and login uses one demo account.
