@@ -19,18 +19,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-const students = [
-  { name: "Rahul Sharma", course: "Web Development", status: "Active" },
-  { name: "Priya Verma", course: "Data Science", status: "Active" },
-  { name: "Amit Singh", course: "UI Design", status: "Inactive" },
-  { name: "Neha Gupta", course: "AI Basics", status: "Active" },
-  { name: "Karan Mehta", course: "Web Development", status: "Inactive" },
-  { name: "Sneha Patil", course: "Data Science", status: "Active" },
-  { name: "Vikram Rao", course: "UI Design", status: "Active" },
-  { name: "Anjali Nair", course: "AI Basics", status: "Inactive" },
-];
+export type Student = { name: string; course: string; status: string };
 
-export default function StudentTable() {
+export default function StudentTable({ students }: { students: Student[] }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All");
   const [page, setPage] = useState(1);
@@ -54,7 +45,7 @@ export default function StudentTable() {
   const visible = sorted.slice((page - 1) * pageSize, page * pageSize);
 
   return (
-    <div className="mt-8 w-full min-w-0 pt-6">
+    <div className="mt-8 w-full min-w-0">
       {/* Search and Filter */}
       <div className="flex flex-wrap items-center gap-2 ">
         <Input

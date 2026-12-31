@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 
 import StatsCards from "@/components/StatsCards";
-import CourseChart from "@/components/CourseChart";
-import StudentTable from "@/components/StudentTable";
 import ChatBox from "@/components/ChatBox";
 import LogoutButton from "@/components/LogoutButton";
 import PageHeader from "@/components/PageHeader";
+import DashboardData from "@/components/DashboardData";
 
 export const metadata: Metadata = {
   title: "AI Student Portal Dashboard",
@@ -26,13 +25,10 @@ export default function Home() {
       <div className="w-full min-w-0 space-y-6">
         <StatsCards />
 
-        <section className="panel px-6 pb-6">
-          <StudentTable />
-        </section>
+        
+          <DashboardData />
+        
 
-        <section className="panel px-6 pb-6">
-          <CourseChart />
-        </section>
       </div>
 
       <ChatBox />

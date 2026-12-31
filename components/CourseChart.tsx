@@ -7,28 +7,23 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-const courseData = [
-  { course: "Web Dev", students: 420 },
-  { course: "Data Science", students: 310 },
-  { course: "UI Design", students: 280 },
-  { course: "AI Basics", students: 238 },
-];
+export type Course = { course: string; students: number };
 
 const chartConfig = {
   students: { label: "Students", color: "#3f51c1" },
 };
 
-export default function CourseChart() {
+export default function CourseChart({ courses }: { courses: Course[] }) {
   return (
     <div className="w-full min-w-0">
-      <h2 className="mb-4 pt-6 text-lg font-bold">Students by course</h2>
+      <h2 className="mb-4 text-lg font-bold">Students by course</h2>
 
       <ChartContainer
         config={chartConfig}
         className="h-[260px] w-full min-w-0 sm:h-[300px]"
       >
         <BarChart
-          data={courseData}
+          data={courses}
           accessibilityLayer
           margin={{ top: 16, right: 10, left: 0, bottom: 10 }}
         >
